@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export buyer dashboard</title>
+<meta name="claude:search" content="A working dashboard for an export business to find overseas buyers, clean and validate their contact details, remove duplicates, classify them as business or individual, and prepare outreach emails with a presentation attached. It has a search-link builder for Google Maps, LinkedIn and trade directories, a lead table, an email composer, an outreach history and simple bar reports. Looks like a lightweight CRM or lead-generation tool in black, white and vermilion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3eeea);--mut:light-dark(#666,#a89f99);--ln:light-dark(#e3e0de,#2e2623);--card:light-dark(#f6f4f2,#1c1512);--acc:#ff4a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:28px;margin-bottom:12px}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}.wrap{max-width:1240px;margin:auto}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:9px 10px;width:100%;min-height:44px}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:600}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.g{display:grid;gap:12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.small{font-size:13px;color:var(--mut)}
+pre,.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;border:1px solid var(--ln);white-space:nowrap}
+.bad{color:var(--acc);border-color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+#top{background:#111;color:#fff;position:relative;overflow:hidden}
+#top .small{color:#bbb}
+#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:2px;margin-top:24px;position:relative}
+#kpi div{padding:14px 0}#kpi b{display:block;font:800 44px/1 "Sofia Sans Condensed",sans-serif}#kpi span{font-size:14px;color:#bbb}
+#kpi div:first-child b{color:var(--acc)}
+#funnel{margin-top:16px;display:grid;gap:6px}
+#funnel .f{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:14px}
+#funnel i{display:block;height:14px;background:var(--acc)}
+</style>
+<section class="band" id="top"><div class="wrap">
+<h1>Export buyer dashboard</h1>
+<p class="small" style="max-width:68ch">Find buyers abroad, keep clean contacts, and send one outreach email with your presentation. Built from the video's spec: discovery → extraction → validation → classification → outreach → history and reports.</p>
+<div id="kpi"></div>
+<div id="funnel"></div>
+</div></section>
+
+<style>
+#disc{background:var(--card)}
+#dq{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+#links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:14px}
+#links a{display:block;padding:12px 14px;background:var(--bg);border:1px solid var(--ln);border-radius:6px;color:var(--ink);text-decoration:none}
+#links a b{display:block}#links a:hover{border-color:var(--acc)}
+</style>
+<section class="band" id="disc"><div class="wrap">
+<h2>1. Buyer discovery: narrow the search</h2>
+<p class="small">Go from country to state to city, as shown in the video. Each link opens a ready-made search in a new tab.</p>
+<div class="g" id="dq">
+<label>Product<input id="qp" value="singing bowls"></label>
+<label>Buyer type<select id="qt"><option>home decor showroom</option><option>importer</option><option>wholesaler</option><option>wellness store</option><option>retailer</option><option>distributor</option></select></label>
+<label>LinkedIn title<input id="qr" value="buyer"></label>
+<label>Country<input id="qc" value="United States"></label>
+<label>State<input id="qs" value="Texas"></label>
+<label>City<input id="qy" value="Houston"></label>
+</div>
+<div id="links"></div>
+</div></section>
+
+<style>
+#add{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+#imp{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+</style>
+<section class="band"><div class="wrap">
+<h2>2. Data extraction: add buyers</h2>
+<form id="add">
+<label>Contact name<input id="fn"></label>
+<label>Company / showroom<input id="fc" required></label>
+<label>Email<input id="fe" type="email"></label>
+<label>Phone<input id="fp"></label>
+<label>Website<input id="fw"></label>
+<label>City<input id="fy"></label>
+<label>State<input id="fs"></label>
+<label>Country<input id="fco" value="United States"></label>
+<label>Source<select id="fsrc"><option>Google Maps</option><option>Google Search</option><option>LinkedIn</option><option>ImportYeti</option><option>Trade show directory</option><option>Business directory</option><option>Cold call</option><option>Other</option></select></label>
+<div class="row" style="align-self:end"><button class="p" type="submit">Add buyer</button></div>
+</form>
+<div id="imp">
+<label>Bulk import: paste CSV with a header row (name, company, email, phone, website, city, state, country, source)<textarea id="csv" rows="4" placeholder="name,company,email,phone,website,city,state,country,source"></textarea></label>
+<div class="row"><button id="bimp">Import rows</button><span class="small" id="impmsg"></span></div>
+</div>
+</div></section>
+
+<style>
+#leads{background:var(--card)}
+#flt{grid-template-columns:2fr 1fr 1fr 1fr}
+@media(max-width:700px){#flt{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="leads"><div class="wrap">
+<h2>3. Buyer database: validated, de-duplicated, classified</h2>
+<p class="small">Emails are format-checked automatically, repeats of the same email, website or phone are blocked, and each contact is tagged Business or Individual by rule (company domain, business words in the name, free-mail address).</p>
+<div class="g" id="flt" style="margin:12px 0">
+<input id="q" placeholder="Search buyers" aria-label="Search buyers">
+<select id="fv" aria-label="Email filter"><option value="">All emails</option><option value="valid">Valid</option><option value="invalid">Invalid or missing</option></select>
+<select id="fk" aria-label="Type filter"><option value="">All types</option><option>Business</option><option>Individual</option></select>
+<select id="fst" aria-label="Status filter"><option value="">All status</option><option>New</option><option>Emailed</option><option>Called</option><option>Replied</option><option>Not interested</option></select>
+</div>
+<div class="row" style="margin-bottom:10px"><button id="selv">Select valid, not emailed</button><button id="clr">Clear selection</button><button id="cpcsv">Copy as CSV</button><button id="rmbad">Remove invalid emails</button><span class="small" id="selmsg"></span></div>
+<div class="scroll"><table class="stack" id="tb"><thead><tr><th></th><th>Buyer</th><th>Contact</th><th>Location</th><th>Source</th><th>Type</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="small" id="smp"></p>
+</div></section>
+
+<style>
+#mail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:800px){#mail{grid-template-columns:1fr}}
+#prev{background:var(--card);border-radius:6px;padding:16px;white-space:pre-wrap;font-size:15px}
+</style>
+<section class="band"><div class="wrap">
+<h2>4. Outreach email</h2>
+<div id="mail">
+<div class="g">
+<label>Subject<input id="ms" value="Handmade singing bowls from India for {company}"></label>
+<label>Message (use {name}, {company}, {city})<textarea id="mb" rows="9">Hi {name},
+
+I came across {company} in {city} and saw you carry home decor and wellness products.
+
+We export handmade singing bowls and home decor items from India, with factory pricing and flexible minimum orders. Our product presentation is attached.
+
+Would you be open to a short call this week?
+
+Regards,
+Your name
+Your company · +91 00000 00000</textarea></label>
+<label>Presentation PDF to attach<input id="mf" type="file" accept=".pdf"></label>
+<span class="small" id="mfn"></span>
+<div class="row"><button class="p" id="mprep">Prepare for selected</button><button id="mcp">Copy BCC list</button><button id="mcpb">Copy message</button></div>
+<p class="small">This page can't send mail itself. "Prepare" opens your mail app for the first buyer and marks the selected buyers as Emailed; attach the PDF there. Send in small batches with a personal line each, so messages don't land in spam.</p>
+</div>
+<div><div class="small">Preview for first selected buyer</div><div id="prev"></div></div>
+</div>
+</div></section>
+
+<style>
+#rep{background:#111;color:#fff}
+#rep .small{color:#bbb}
+#rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.bar{display:grid;grid-template-columns:120px 1fr 32px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:12px;background:var(--acc)}
+#hist{margin-top:24px;font-size:14px}
+#hist div{padding:6px 0;border-bottom:1px solid #333}
+</style>
+<section class="band" id="rep"><div class="wrap">
+<h2>5. Reporting and email history</h2>
+<div id="rg"><div><div class="small">Buyers by source</div><div id="r1"></div></div><div><div class="small">Buyers by state</div><div id="r2"></div></div><div><div class="small">Buyers by status</div><div id="r3"></div></div></div>
+<div id="hist"></div>
+<div class="row" style="margin-top:18px"><button id="reset" style="background:#111;color:#fff;border-color:#fff">Reset to sample data</button><button id="wipe" style="background:#111;color:#fff;border-color:#fff">Start empty</button></div>
+<p class="small">Data is saved only in this browser.</p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FREE=/@(gmail|yahoo|hotmail|outlook|aol|icloud|live|msn)\./i;
+const BIZ=/(llc|inc|ltd|co\b|corp|store|shop|showroom|decor|home|import|wholesale|distribut|trading|gallery|furnish|lighting|wellness|spa|studio|boutique|market)/i;
+const SAMPLE=[
+['Maria Lopez','Lighting Plus','info@lightingplus-sample.com','713-555-0142','lightingplus-sample.com','Houston','Texas','United States','Google Maps','Emailed'],
+['Daniel Reed','Reed Home Decor Showroom','dan@reedhomedecor-sample.com','713-555-0177','reedhomedecor-sample.com','Houston','Texas','United States','Google Maps','New'],
+['Priya Shah','Lamps & Co (Senior Buyer)','priya.shah@lampsco-sample.com','','lampsco-sample.com','Los Angeles','California','United States','LinkedIn','Replied'],
+['Tom Becker','Becker Wellness Store','tom.becker@gmail.com','512-555-0109','','Austin','Texas','United States','Google Search','New'],
+['','Zen Sound Imports LLC','sales@zensound-sample','646-555-0190','zensound-sample.com','New York','New York','United States','ImportYeti','New'],
+['Alicia Grant','','alicia.grant88@yahoo.com','','','Dallas','Texas','United States','LinkedIn','New'],
+['Rob Lee','Coastal Home Furnishings','buying@coastalhome-sample.com','305-555-0123','coastalhome-sample.com','Miami','Florida','United States','Trade show directory','Called']
+];
+const K='exportBuyers.v1';
+let S={leads:[],hist:[],sel:[]};
+const mk=a=>({id:Math.random().toString(36).slice(2,9),name:a[0]||'',company:a[1]||'',email:(a[2]||'').trim().toLowerCase(),phone:a[3]||'',web:(a[4]||'').replace(/^https?:\/\//,'').replace(/\/$/,'').toLowerCase(),city:a[5]||'',state:a[6]||'',country:a[7]||'',src:a[8]||'Other',status:a[9]||'New'});
+const seed=()=>{S={leads:SAMPLE.map(mk),hist:[{t:'Sample',m:'Emailed Lighting Plus with presentation'}],sel:[],sample:true}};
+try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.leads)S=d;else seed()}catch(e){seed()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const valid=e=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e);
+const kind=l=>{if(l.email&&!FREE.test(l.email))return'Business';if(BIZ.test(l.company))return'Business';return'Individual'};
+const digits=p=>p.replace(/\D/g,'');
+const dupe=(l,ex)=>S.leads.find(o=>o.id!==ex&&((l.email&&o.email===l.email)||(l.web&&o.web===l.web)||(digits(l.phone).length>6&&digits(o.phone)===digits(l.phone))));
+let blocked=0;
+const addLead=a=>{const l=mk(a);if(!l.company&&!l.name)return 0;if(dupe(l)){blocked++;return 0}S.leads.push(l);return 1};
+const now=()=>{const d=new Date();return d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})};
+
+function links(){
+ const p=$('#qp').value,t=$('#qt').value,r=$('#qr').value,c=$('#qc').value,s=$('#qs').value,y=$('#qy').value;
+ const loc=[y,s,c].filter(Boolean).join(', ');
+ const E=encodeURIComponent;
+ const L=[
+ ['Google Maps · city',`${t}s in ${loc}`,`https://www.google.com/maps/search/${E(t+'s in '+loc)}`],
+ ['Google Maps · product',`${p} store ${loc}`,`https://www.google.com/maps/search/${E(p+' store '+loc)}`],
+ ['Google · contact pages',`${p} ${t} ${s} "contact us" email`,`https://www.google.com/search?q=${E(p+' '+t+' '+s+' "contact us" email')}`],
+ ['LinkedIn · people',`${r} ${p}`,`https://www.linkedin.com/search/results/people/?keywords=${E(r+' '+p)}`],
+ ['LinkedIn · home decor',`${r} home decor`,`https://www.linkedin.com/search/results/people/?keywords=${E(r+' home decor')}`],
+ ['ImportYeti · US importers',p,`https://www.importyeti.com/search?q=${E(p)}`],
+ ['Trade shows',`${p} trade show exhibitor list ${c}`,`https://www.google.com/search?q=${E(p+' home decor trade show exhibitor list '+c)}`],
+ ['Yelp',`${t} in ${y||s}`,`https://www.yelp.com/search?find_desc=${E(t)}&find_loc=${E([y,s].filter(Boolean).join(', '))}`],
+ ['Yellow Pages',`${t} ${y||s}`,`https://www.yellowpages.com/search?search_terms=${E(t)}&geo_location_terms=${E([y,s].filter(Boolean).join(', '))}`]
+ ];
+ $('#links').innerHTML=L.map(x=>`<a href="${esc(x[2])}" target="_blank" rel="noopener"><span class="small">${esc(x[0])}</span><b>${esc(x[1])}</b></a>`).join('');
+}
+
+function bars(el,key){
+ const m={};S.leads.forEach(l=>{const k=l[key]||'Unknown';m[k]=(m[k]||0)+1});
+ const a=Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,7),mx=Math.max(1,...a.map(x=>x[1]));
+ $(el).innerHTML=a.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('')||'<p class="small">No buyers yet</p>';
+}
+
+function tpl(s,l){return s.replace(/\{name\}/g,l.name||'there').replace(/\{company\}/g,l.company||'your store').replace(/\{city\}/g,l.city||'your city')}
+
+function render(){
+ const L=S.leads,v=L.filter(l=>valid(l.email)),b=L.filter(l=>kind(l)==='Business'),em=L.filter(l=>['Emailed','Replied'].includes(l.status)),rp=L.filter(l=>l.status==='Replied');
+ $('#kpi').innerHTML=[[L.length,'Buyers in database'],[v.length,'Valid emails'],[b.length,'Business buyers'],[em.length,'Emailed'],[rp.length,'Replied'],[blocked,'Duplicates blocked']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const F=[['Found',L.length],['Valid email',v.length],['Business',v.filter(l=>kind(l)==='Business').length],['Emailed',em.length],['Replied',rp.length]],mx=Math.max(1,L.length);
+ $('#funnel').innerHTML=F.map(f=>`<div class="f"><span>${f[0]}</span><i style="width:${f[1]/mx*100}%"></i><b>${f[1]}</b></div>`).join('');
+ const q=$('#q').value.toLowerCase(),fv=$('#fv').value,fk=$('#fk').value,fs=$('#fst').value;
+ const rows=L.filter(l=>(!q||JSON.stringify(l).toLowerCase().includes(q))&&(!fv||(fv==='valid')===valid(l.email))&&(!fk||kind(l)===fk)&&(!fs||l.status===fs));
+ $('#tb tbody').innerHTML=rows.map(l=>{const ok=valid(l.email);return`<tr>
+<td><input type="checkbox" data-s="${l.id}" ${S.sel.includes(l.id)?'checked':''} aria-label="Select ${esc(l.company||l.name)}" style="width:22px;min-height:22px"></td>
+<td><b>${esc(l.company||'—')}</b><br><span class="small">${esc(l.name)}</span></td>
+<td>${l.email?`<span class="${ok?'':'tag bad'}">${esc(l.email)}</span>`:'<span class="tag bad">no email</span>'}${l.phone?`<br>${esc(l.phone)}`:''}${l.web?`<br><span class="small">${esc(l.web)}</span>`:''}</td>
+<td>${esc([l.city,l.state].filter(Boolean).join(', '))}</td>
+<td>${esc(l.src)}</td>
+<td><span class="tag">${kind(l)}</span>${ok&&FREE.test(l.email)?'<br><span class="small">free mail</span>':''}</td>
+<td><select data-st="${l.id}" aria-label="Status" style="min-width:120px">${['New','Emailed','Called','Replied','Not interested'].map(o=>`<option ${o===l.status?'selected':''}>${o}</option>`).join('')}</select></td>
+<td><button data-d="${l.id}" aria-label="Delete">Delete</button></td></tr>`}).join('')||'<tr><td colspan="8">No buyers match.</td></tr>';
+ $('#smp').textContent=S.sample?'Sample buyers shown (made-up, 555 numbers). Use "Start empty" below to clear them.':'';
+ $('#selmsg').textContent=S.sel.length?S.sel.length+' selected':'';
+ const f=L.find(l=>S.sel.includes(l.id))||L[0]||{};
+ $('#prev').textContent='To: '+(f.email||'—')+'\nSubject: '+tpl($('#ms').value,f)+'\n\n'+tpl($('#mb').value,f)+(pdf?'\n\nAttachment: '+pdf:'');
+ bars('#r1','src');bars('#r2','state');bars('#r3','status');
+ $('#hist').innerHTML='<div class="small">Email and activity history</div>'+(S.hist.slice().reverse().slice(0,12).map(h=>`<div><span class="small">${esc(h.t)}</span> · ${esc(h.m)}</div>`).join('')||'<div>No activity yet.</div>');
+ save();
+}
+let pdf='';
+
+$('#disc').addEventListener('input',links);
+$('#add').addEventListener('submit',e=>{e.preventDefault();const ids=['fn','fc','fe','fp','fw','fy','fs','fco','fsrc'];const b0=blocked;const ok=addLead(ids.map(i=>$('#'+i).value));
+ if(ok){S.hist.push({t:now(),m:'Added '+$('#fc').value});['fn','fc','fe','fp','fw','fy'].forEach(i=>$('#'+i).value='')}
+ $('#impmsg').textContent=ok?'Buyer added.':blocked>b0?'Already in database (same email, website or phone).':'';render()});
+$('#bimp').addEventListener('click',()=>{const t=$('#csv').value.trim().split(/\r?\n/);if(t.length<2){$('#impmsg').textContent='Paste a header row and at least one row.';return}
+ const h=t[0].toLowerCase().split(',').map(x=>x.trim()),cols=['name','company','email','phone','website','city','state','country','source'];let n=0;const b0=blocked;
+ t.slice(1).forEach(r=>{const c=r.split(',');n+=addLead(cols.map(k=>(c[h.indexOf(k)]||'').trim()))});
+ S.hist.push({t:now(),m:`Imported ${n} buyers, skipped ${blocked-b0} duplicates`});$('#impmsg').textContent=`${n} added, ${blocked-b0} duplicates skipped.`;$('#csv').value='';render()});
+['#q','#fv','#fk','#fst'].forEach(s=>$(s).addEventListener('input',render));
+$('#tb').addEventListener('change',e=>{const t=e.target;if(t.dataset.s){S.sel=t.checked?[...S.sel,t.dataset.s]:S.sel.filter(x=>x!==t.dataset.s)}
+ if(t.dataset.st){const l=S.leads.find(x=>x.id===t.dataset.st);l.status=t.value;S.hist.push({t:now(),m:`${l.company||l.name} → ${t.value}`})}render()});
+$('#tb').addEventListener('click',e=>{const id=e.target.dataset.d;if(!id)return;S.leads=S.leads.filter(l=>l.id!==id);S.sel=S.sel.filter(x=>x!==id);render()});
+$('#selv').addEventListener('click',()=>{S.sel=S.leads.filter(l=>valid(l.email)&&l.status==='New').map(l=>l.id);render()});
+$('#clr').addEventListener('click',()=>{S.sel=[];render()});
+$('#rmbad').addEventListener('click',()=>{const n=S.leads.length;S.leads=S.leads.filter(l=>valid(l.email)||digits(l.phone).length>6);S.hist.push({t:now(),m:`Removed ${n-S.leads.length} buyers with no usable email or phone`});render()});
+const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1200)}catch(e){b.textContent='Copy blocked'}};
+$('#cpcsv').addEventListener('click',e=>{const c=['name','company','email','phone','web','city','state','country','src','status'];copy([c.join(','),...S.leads.map(l=>[...c.map(k=>'"'+String(l[k]).replace(/"/g,'""')+'"'),].join(','))].join('\n'),e.target)});
+const selL=()=>S.leads.filter(l=>S.sel.includes(l.id)&&valid(l.email));
+$('#mcp').addEventListener('click',e=>copy(selL().map(l=>l.email).join(', '),e.target));
+$('#mcpb').addEventListener('click',e=>{const f=selL()[0]||{};copy(tpl($('#mb').value,f),e.target)});
+$('#mprep').addEventListener('click',()=>{const s=selL();if(!s.length){$('#selmsg').textContent='Select buyers with valid emails first.';return}
+ const f=s[0];location.href=`mailto:${encodeURIComponent(f.email)}?bcc=${encodeURIComponent(s.slice(1).map(l=>l.email).join(','))}&subject=${encodeURIComponent(tpl($('#ms').value,f))}&body=${encodeURIComponent(tpl($('#mb').value,f))}`;
+ s.forEach(l=>{if(l.status==='New')l.status='Emailed'});S.hist.push({t:now(),m:`Outreach prepared for ${s.length}: ${s.map(l=>l.company||l.name).join(', ')}${pdf?' · '+pdf:''}`});S.sel=[];render()});
+$('#mf').addEventListener('change',e=>{pdf=e.target.files[0]?.name||'';$('#mfn').textContent=pdf?'Will be noted: '+pdf:'';render()});
+['#ms','#mb'].forEach(s=>$(s).addEventListener('input',render));
+$('#reset').addEventListener('click',()=>{seed();blocked=0;render()});
+$('#wipe').addEventListener('click',()=>{S={leads:[],hist:[],sel:[]};blocked=0;render()});
+links();render();
+}
+</script>
+</body>
+</html>
